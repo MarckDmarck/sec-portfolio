@@ -1,0 +1,6 @@
+#Archivos comunes a ignorar
+.DS_Store
+__pycache__
+.env
+*.log
+*.tmp
