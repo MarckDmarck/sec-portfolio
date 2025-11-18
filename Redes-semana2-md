@@ -1,0 +1,49 @@
+Modelo OSI
+Capa 1 - Física: 
+Es la parte física de la conexión, ondas de radio, cables, conectores. Aquí son solo señales eléctricas,
+pulsos de luz u ondas.
+Si esta capa falla, nada funciona. Los problemas típicos son: cable roto, mala potencia en WiFi, interferencia.
+Ejemplo de falla: Cuando conectas un cable Ethernet y la luz del switch no enciende, capa 1 rota.
+
+Capa 2 - Enlace de datos:
+Utiliza la dirección MAC (identificadores únicos de hardware). Controla que dos equipos en la misma red local 
+puedan enviarse tramas. 
+ARP vive aquí (Convierte IP -> MAC)
+Ejemplo de falla: Tu PC quiere hablar con el router. Primero pregunta por su MAC usando ARP
+
+Capa 3 - Red:
+Aquí vive el protocolo IP
+Permite que un paquete viaje entre redes diferentes. 
+Aquí entran conceptos como subnets, gateways, tablas de ruteo.
+Ejemplo de falla: Si esta mal configurada la máscara o gateway, no podrás salir a internet.
+
+Capa 4 - Transporte:
+Determina la vía por la cual se van a transportar la información. Si la comunicación tiene que ser confiable,
+se manda por TCP, o si tiene que ser rápida, se manda por UDP
+Controla segmentación, reenvío, puertos
+Ejemplo de falla: Si un puerto está cerrado o filtrado, es aquí donde se nota
+
+Capa 5 - Sesión:
+Esta capa se encarga de abrir, mantener y cerrar sesiones entre dos dispositivos. Es como la administradora 
+de conversaciones. 
+Controla cuánto tiempo una sesión permanece activa, maneja reconexiones.
+Se asegura de que dos aplicaciones puedan comunicarse sin interferirse
+Ejemplo de falla: Una conexión RDP que mantiene una sesión activa
+
+Capa 6 - Presentación:
+Su función es convertir el formato de los datos para que ambos extremos puedan entenderse
+Realiza tareas como codificación (ASCII, UTF-8), compresión (ZIP,gzip), cifrado (TLS antes de enviarse a capa 5/4)
+Ejemplos de falla: Cuando no se codifican los datos al mandarlos por HTTP
+
+Capa 7 - Aplicación:
+Proporciona servicios directos al usuario. Utiliza los protocolos DNS, HTTP, SMTP, FTP.
+Aquí básicamente se lleva acabo la interacción del usuario y la aplicación.
+Ejemplo de falla: Si una web no carga pero puedes hacer ping, probablemente el problema es en capa 7
+
+Modelo TCP/IP
+El modelo TCP/IP reduce las capas, pero toma basicamente el mismo concepto
+Capa 1 Acceso a la Red = Capa 1 y 2 OSI
+Capa 2 Internet = Capa 3 OSI
+Capa 3 Transporte = Capa 4 OSI
+Capa 4 Aplicación = Capa 5,6 y 7 OSI
+
